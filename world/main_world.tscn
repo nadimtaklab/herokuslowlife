@@ -1,0 +1,39 @@
+[gd_scene load_steps=8 format=3 uid="uid://main_world_tscn_uid"]
+
+[ext_resource type="Script" path="res://world/main_world.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://entities/hero/hero.tscn" id="2_hero"]
+[ext_resource type="PackedScene" path="res://entities/sanctuary/sanctuary_base.tscn" id="3_sanctuary"]
+[ext_resource type="PackedScene" path="res://entities/monsters/base_monster.tscn" id="4_monster"]
+[ext_resource type="Script" path="res://entities/hero/hero_camera.gd" id="5_camera"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(100, 100)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ground"]
+
+[node name="MainWorld" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("WorldBoundaryShape3D_ground")
+
+[node name="SanctuaryBase" parent="." instance=ExtResource("3_sanctuary")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Hero" parent="." instance=ExtResource("2_hero")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Monster" parent="." instance=ExtResource("4_monster")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -15)
+
+[node name="HeroCamera" type="Camera3D" parent="."]
+script = ExtResource("5_camera")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 10, 0)
+shadow_enabled = true

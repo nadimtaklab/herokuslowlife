@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://hero_tscn_uid"]
+
+[ext_resource type="Script" path="res://entities/hero/hero.gd" id="1_hero"]
+[ext_resource type="Script" path="res://components/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://components/combat_hitbox_component.gd" id="3_combat"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hero"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hero"]
+radius = 0.4
+height = 1.8
+
+[node name="Hero" type="CharacterBody3D" groups=["hero"]]
+script = ExtResource("1_hero")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_hero")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_hero")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+
+[node name="CombatHitbox" type="Area3D" parent="."]
+script = ExtResource("3_combat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CombatHitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 1.0)
+shape = SubResource("CapsuleShape3D_hero")

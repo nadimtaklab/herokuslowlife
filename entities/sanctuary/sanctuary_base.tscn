@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://sanctuary_tscn_uid"]
+
+[ext_resource type="Script" path="res://entities/sanctuary/sanctuary_base.gd" id="1_sanctuary"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_base"]
+radius = 8.0
+height = 4.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+top_radius = 8.0
+bottom_radius = 8.0
+height = 0.2
+
+[node name="SanctuaryBase" type="Area3D"]
+script = ExtResource("1_sanctuary")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("CylinderShape3D_base")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("CylinderMesh_base")
